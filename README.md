@@ -1,26 +1,42 @@
-# BEN-S-AI- Football Dashboard
+# BEN-S-AI Football Betting Intelligence
 
-A Streamlit dashboard for upcoming fixtures, played matches, popularity-ranked fixtures when a real popularity score is supplied, and independent Poisson-based estimates.
+A Netlify-compatible static dashboard plus a Python Poisson/+EV analysis module.
 
-## Run locally
+## Dashboard
+The Netlify site reads optional `data/fixtures.csv` and `data/results.csv`. Use the **Import CSV** control to preview files in the current browser session. A browser upload is not a permanent deployment or data feed.
 
+### fixtures.csv
+Required columns:
+`date,competition,home_team,away_team,home_xg_for,home_xg_against,away_xg_for,away_xg_against,home_sample,away_sample,odds_home,odds_draw,odds_away,odds_over25,odds_under25,odds_verified,lineups_verified,team_news_verified`
+
+Optional:
+`popular_score,injury_status,fixture_congestion,weather`
+
+xG columns must be recent per-match averages based on 5–10 matches and documented home/away splits. Decimal odds must be greater than 1.0. Verification fields must only be true after checking the relevant source.
+
+### results.csv
+`date,competition,home_team,away_team,home_goals,away_goals,prediction_market,prediction_selection`
+
+Include prediction_market and prediction_selection to settle BEN-S-AI's earlier selections as WIN or LOSS. Without those fields, results are shown as result-only, not falsely attributed to the model.
+
+## Model rules
+- Independent Poisson score grid, normalized over 0–15 goals.
+- 1X2 and Over/Under 2.5 market probabilities.
+- Bookmaker margin removed separately for each market using proportional normalization.
+- A selection qualifies only when model probability is at least 4.0 percentage points above the no-vig market probability and expected value is positive.
+- Stake uses 0.25 fractional Kelly, capped at 2.5% of bankroll.
+- Missing xG sample, verified odds, confirmed lineups or verified team-news checks causes `insufficient_data` / SKIP.
+- Popularity ranking is shown only when a real `popular_score` is supplied.
+
+## Python
 ```bash
 python -m pip install -r requirements.txt
+python -c "from prediction_engine import analyze_match; print('BEN-S-AI engine ready')"
+```
+For Streamlit:
+```bash
 streamlit run app.py
 ```
 
-## Data files
-
-Create a data/ directory.
-
-fixtures.csv required columns: date, competition, home_team, away_team. Optional popular_score must come from a real documented source.
-
-results.csv required columns: date, competition, home_team, away_team, home_goals, away_goals.
-
-The dashboard does not invent live fixtures or popularity rankings. Predictions require at least three completed matches involving each team. The starter model uses observed goals for and against; it does not yet use xG, bookmaker odds, injuries, confirmed lineups, or live feeds.
-
-## Model limitations
-
-This Poisson model is a transparent baseline, not a guarantee of accuracy. Validate it on out-of-sample historical matches and assess calibration before relying on it. Do not treat a model probability as a betting edge without calibrated probabilities and verified current odds.
-
-Responsible use: football outcomes are uncertain. Only bet where legal and never stake money you cannot afford to lose.
+## Limitations and responsible use
+No live sports-data or bookmaker API is configured. The dashboard does not fetch or invent current odds, xG, lineups, injuries or popularity. Validate probability calibration and out-of-sample performance before any real-world use. Football betting involves risk; only bet where legal and never stake money you cannot afford to lose.
