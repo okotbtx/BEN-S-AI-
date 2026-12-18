@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08111f"><title>BEN-S-AI | Football Intelligence</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="top"><a class="brand" href="#"><span class="ball">⚽</span><span>BEN-S-AI<small>FOOTBALL INTELLIGENCE</small></span></a><span class="live"><i></i> MODEL DASHBOARD</span></header>
+<main><section class="hero"><div><p class="eyebrow">MATCH CENTRE / 2026</p><h1>Football, viewed<br><em>through data.</em></h1><p class="sub">Fixtures, results and independent match estimates in one place.</p></div><div class="hero-stat"><strong id="fixtureCount">0</strong><span>UPCOMING FIXTURES</span><strong id="resultCount">0</strong><span>PLAYED MATCHES</span></div></section>
+<section class="toolbar"><div><span class="eyebrow">YOUR MATCH CENTRE</span><h2>Today’s overview</h2></div><label class="upload">＋ Import CSV<input id="csvInput" type="file" accept=".csv" multiple hidden></label></section>
+<nav class="tabs"><button class="tab active" data-tab="fixtures">Fixtures</button><button class="tab" data-tab="results">Played matches</button><button class="tab" data-tab="popular">Popular matches</button><button class="tab" data-tab="predictions">AI predictions</button></nav>
+<section id="panel" class="panel"></section>
+<section class="note"><b>Data transparency</b><p>Fixtures, results and popularity are displayed only when supplied by a data source or CSV upload. Predictions are estimates from a simple Poisson baseline, not guarantees. The starter model does not include xG, injuries, lineups, odds or live feeds.</p></section>
+<footer>BEN-S-AI © <span id="year"></span> · Independent estimates · Bet responsibly</footer></main><script src="app.js"></script></body></html>
